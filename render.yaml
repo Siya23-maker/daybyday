@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: daybyday
+    runtime: node
+    plan: free
+    buildCommand: npm install --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: APP_PASSCODE
+        sync: false
+      - key: NODE_VERSION
+        value: "22"
